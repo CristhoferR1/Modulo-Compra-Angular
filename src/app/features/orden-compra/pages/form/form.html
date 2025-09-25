@@ -1,0 +1,40 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div class="mb-3">
+    <label>Proveedor</label>
+    <ng-container *ngIf="!cargando; else cargandoTpl">
+      <select class="form-control" formControlName="proveedorId">
+        <option value="" disabled>-- Seleccione un proveedor --</option>
+        <option *ngFor="let p of proveedores" [value]="p.id">{{ p.nombre }}</option>
+      </select>
+      <div *ngIf="proveedores.length === 0" class="alert alert-warning mt-2">
+        No hay proveedores disponibles.
+        <a routerLink="/proveedores/create" class="alert-link">Crear proveedor</a>
+      </div>
+      <div
+        *ngIf="form.controls['proveedorId'].touched && form.controls['proveedorId'].hasError('required')"
+        class="text-danger mt-1">
+        Debe seleccionar un proveedor.
+      </div>
+    </ng-container>
+    <ng-template #cargandoTpl>
+      <p>Cargando proveedores...</p>
+    </ng-template>
+  </div>
+
+  <div class="mb-3">
+    <label>Fecha de Orden</label>
+    <input type="date" class="form-control" formControlName="fechaOrden" />
+  </div>
+
+  <div class="mb-3">
+    <label>Estado</label>
+    <input class="form-control" formControlName="estado" />
+  </div>
+
+  <div class="mb-3" *ngIf="orden">
+    <label>Código de Orden</label>
+    <input class="form-control" formControlName="codigoOrden" readonly />
+  </div>
+
+  <button class="btn btn-primary" type="submit" [disabled]="form.invalid">Guardar</button>
+</form>

@@ -1,0 +1,48 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="fw-bold text-primary">Órdenes de Compra</h2>
+  <a class="btn btn-success btn-lg shadow-sm" routerLink="/orden-compra/create">
+    <i class="bi bi-plus-lg"></i> Nueva Orden
+  </a>
+</div>
+
+<div class="table-responsive shadow-sm rounded">
+  <table class="table table-striped table-hover table-bordered align-middle mb-0">
+    <thead class="table-dark">
+      <tr>
+        <th scope="col">Código</th>
+        <th scope="col">Proveedor</th>
+        <th scope="col">Contacto</th>
+        <th scope="col">Fecha</th>
+        <th scope="col">Estado</th>
+        <th scope="col">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let o of ordenes">
+        <td>{{ o.codigoOrden }}</td>
+        <td>{{ o.proveedor.nombre }}</td>
+        <td>{{ o.proveedor.contacto }}</td>
+        <td>{{ o.fechaOrden | date:'mediumDate' }}</td>
+        <td>
+          <span
+            class="badge"
+            [ngClass]="{
+              'bg-warning text-dark': o.estado === 'PENDIENTE',
+              'bg-success': o.estado === 'COMPLETADA',
+              'bg-danger': o.estado === 'CANCELADA'
+            }">
+            {{ o.estado }}
+          </span>
+        </td>
+        <td>
+          <button class="btn btn-sm btn-primary me-2 shadow-sm" (click)="goEdit(o.id)">
+            <i class="bi bi-pencil-square"></i> Editar
+          </button>
+          <button class="btn btn-sm btn-danger shadow-sm" (click)="eliminar(o.id)">
+            <i class="bi bi-trash"></i> Eliminar
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
